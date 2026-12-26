@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "anuragkkkaaa-create.github",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "anuragkkkaaa-create.github",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "Anurag General Store - Weight Calculator and Bill Maker",
+  "id": "anurag-general-store"
+}
