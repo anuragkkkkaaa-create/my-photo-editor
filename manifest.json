@@ -1,0 +1,13 @@
+{
+  "background_color": "#171717",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Anurag general store",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "General store",
+  "start_url": "/",
+  "theme_color": "#d4af37",
+  "id": "anurag-general-store",
+  "description": "Anurag General Store - Weight Calculator and Bill Maker"
+}
