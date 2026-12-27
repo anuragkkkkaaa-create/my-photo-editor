@@ -1,13 +1,21 @@
 {
-  "background_color": "#171717",
-  "dir": "ltr",
+  "name": "My Shop Billing App",
+  "short_name": "My Shop",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "name": "Anurag general store",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "General store",
-  "start_url": "/",
-  "theme_color": "#d4af37",
-  "id": "anurag-general-store",
-  "description": "Anurag General Store - Weight Calculator and Bill Maker"
+  "background_color": "#111111",
+  "theme_color": "#2c5008",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

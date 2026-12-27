@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anurag General Store</title>
+<title>My Shop Billing App</title>
 <meta name="claude:search" content="A simple shop helper for Anurag General Store. Work out the weight for a rupee amount from the price per kg, and make a bill slip with a total.">
 <style>
 :root{color-scheme:light;--bg:#f3f6ee;--card:#fff;--ink:#1f2b16;--accent:#3f6b12;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -70,18 +70,12 @@ input,select,button,section table{box-shadow:0 2px 8px rgba(0,0,0,.6);border:1px
 button.on,button.go{border-color:#d4af37!important}
 #res:not(:empty){text-shadow:none}
 </style>
-
-<meta name="theme-color" content="#8a3b12">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2c5008"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Shop"></head>
 <body>
-<div id="splash" aria-hidden="true"><div>🛒</div><b>Anurag General Store</b><i></i></div>
+<div id="splash" aria-hidden="true"><div>🛒</div><b id="splashName">My General Store</b><i></i></div>
 <div id="bg" aria-hidden="true"></div>
 <main>
-<h1>Anurag General Store</h1>
+<h1 id="appTitle">My General Store</h1>
 <div class="row"><button id="t1" class="on">Find weight</button><button id="t2">Make bill</button><button id="t3">History</button></div>
 <section id="s1">
 <input id="kg" type="number" step="any" inputmode="decimal" min="0" placeholder="Price of 1 kg ₹" aria-label="Price of 1 kg">
@@ -90,6 +84,7 @@ button.on,button.go{border-color:#d4af37!important}
 <div id="res" role="status"></div>
 </section>
 <section id="s2" hidden>
+<input id="shopName" maxlength="60" placeholder="Your shop name (e.g. Sharma General Store)" aria-label="Your shop name">
 <input id="shop" placeholder="Shop address / phone (optional)" aria-label="Shop address or phone">
 <input id="cust" placeholder="Customer name (optional)" aria-label="Customer name">
 <form id="f">
@@ -147,8 +142,19 @@ $('new').onclick=()=>{
  items=[];save();draw();armed=false;$('new').textContent='New bill';
 };
 draw();
-try{$('shop').value=localStorage.getItem('shop')||''}catch(e){}
+try{
+ $('shop').value=localStorage.getItem('shop')||'';
+ $('shopName').value=localStorage.getItem('shopName')||'';
+}catch(e){}
+function updateShopName(){
+ const name=$('shopName').value.trim()||'My General Store';
+ $('appTitle').textContent=name;
+ $('splashName').textContent=name;
+ try{localStorage.setItem('shopName',$('shopName').value)}catch(e){}
+}
+$('shopName').oninput=updateShopName;
 $('shop').oninput=()=>{try{localStorage.setItem('shop',$('shop').value)}catch(e){}};
+updateShopName();
 function bill(){
  const W=720,c=document.createElement('canvas'),x=c.getContext('2d');
  x.font='24px sans-serif';
@@ -159,7 +165,7 @@ function bill(){
  const line=py=>{x.fillStyle='#3f6b12';x.fillRect(30,py,W-60,2)};
  x.fillStyle='#fff';x.fillRect(0,0,W,H);
  const gr=x.createLinearGradient(0,0,W,120);gr.addColorStop(0,'#2c5008');gr.addColorStop(1,'#5c9420');x.fillStyle=gr;x.fillRect(0,0,W,120);x.strokeStyle='#2c5008';x.lineWidth=6;x.strokeRect(3,3,W-6,H-6);
- text('ANURAG GENERAL STORE',W/2,60,40,'center',true,'#fff');
+ text(($('shopName').value.trim()||'My General Store').toUpperCase(),W/2,60,40,'center',true,'#fff');
  text($('shop').value||'Grocery bill',W/2,98,22,'center',false,'#fff');
  const d=new Date();
  text('Bill No: '+String(d.getTime()).slice(-8),30,160);
@@ -278,14 +284,6 @@ if(!window.claude){
  };
 }
 </script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
-</script>
-
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
 </body>
 </html>
